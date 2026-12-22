@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ateliê Amora — Nail design, beleza e cuidado em cada detalhe.">
+<title>Ateliê Amora | Nail Design</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine: #542536;
+  --pink: #d8899d;
+  --coral: #f28b78;
+  --cream: #fff8f2;
+  --dark: #30212a;
+  --muted: #927d83;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { font: inherit; }
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,248,242,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #eadbd7;
+}
+
+.nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.logo span { color: var(--coral); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--coral); }
+
+.nav-cta {
+  background: var(--wine);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  display: grid;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 25%, #f6d7d8 0 10%, transparent 30%),
+    radial-gradient(circle at 8% 90%, #f4d8c7 0 12%, transparent 30%),
+    var(--cream);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 60px;
+  align-items: center;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: #bd6e80;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1.05;
+  margin: 22px 0;
+  color: var(--wine);
+  max-width: 580px;
+}
+
+.hero h1 em {
+  color: var(--coral);
+  font-weight: 500;
+}
+
+.hero-description {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 450px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 15px 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--wine);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #793b54;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid #cbaab0;
+  color: var(--wine);
+}
+
+.hero-visual {
+  position: relative;
+  padding: 15px;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 180px 180px 24px 24px;
+}
+
+.floating-note {
+  position: absolute;
+  bottom: 35px;
+  left: -20px;
+  padding: 18px 22px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 45px #54253620;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* SECTIONS */
+
+section { padding: 95px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  color: var(--wine);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SERVICES */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 35px 27px;
+  border: 1px solid #f0e3df;
+  border-radius: 22px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px #54253612;
+}
+
+.service-number {
+  color: var(--coral);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 20px 0 12px;
+  color: var(--wine);
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.price {
+  margin-top: 22px;
+  color: var(--wine);
+  font-weight: 800;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  background: #f5e8e4;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: .35s;
+}
+
+.gallery img:hover {
+  transform: scale(1.025);
+}
+
+.gallery-item:nth-child(2) { margin-top: 30px; }
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: 44px;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+/* CTA */
+
+.contact {
+  background: var(--wine);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 18px auto;
+  max-width: 650px;
+}
+
+.contact p {
+  color: #e7cbd1;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.contact .btn {
+  background: var(--coral);
+  color: white;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #321d28;
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-content p {
+  color: #d4bfc5;
+  font-size: 12px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 760px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid #eadbd7;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero { min-height: auto; }
+
+  .hero-visual img { height: 360px; }
+
+  .floating-note { left: 0; }
+
+  .services { grid-template-columns: 1fr; }
+
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+
+  .gallery img { height: 230px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 35px; }
+
+  .about-image img { height: 350px; }
+
+  section { padding: 70px 0; }
+}
+
+@media(max-width: 400px) {
+  .gallery img { height: 180px; }
+  .hero h1 { font-size: 43px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">Ateliê Amora<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="nav-cta">Agendar horário ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="eyebrow">Nail design • Beleza • Autocuidado</span>
+
+      <h1>Detalhes que fazem você <em>florescer.</em></h1>
+
+      <p class="hero-description">
+        Mais do que unhas bonitas, uma experiência de cuidado,
+        delicadeza e personalidade em cada detalhe.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#contato">
+          Agende seu momento ↗
+        </a>
+        <a class="btn btn-outline" href="#galeria">
+          Conheça nosso trabalho
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900"
+        alt="Inspiração de nail design">
+
+      <div class="floating-note">
+        ✦ Beleza em cada detalhe
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Seu momento de beleza.</h2>
+      <p>Cuidados especiais para expressar sua personalidade.</p>
+    </div>
+
+    <div class="services">
+
+      <article class="service-card">
+        <span class="service-number">01 / MANICURE</span>
+        <h3>Manicure</h3>
+        <p>
+          Cuidado com as unhas naturais, esmaltação
+          e acabamento delicado.
+        </p>
+        <div class="price">A partir de R$ 35</div>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">02 / ALONGAMENTO</span>
+        <h3>Alongamento</h3>
+        <p>
+          Unhas personalizadas com formato e
+          acabamento escolhidos por você.
+        </p>
+        <div class="price">A partir de R$ 120</div>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">03 / BANHO DE GEL</span>
+        <h3>Banho de gel</h3>
+        <p>
+          Um acabamento especial para valorizar
+          suas unhas naturais.
+        </p>
+        <div class="price">A partir de R$ 75</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="galeria">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Nosso portfólio</span>
+      <h2>Inspiração em cada detalhe.</h2>
+      <p>Uma seleção de referências para seu próximo visual.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=600"
+          alt="Inspiração de unhas decoradas">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600"
+          alt="Inspiração de nail art">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"
+          alt="Inspiração de manicure">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container about-grid">
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=800"
+        alt="Inspiração para o espaço de beleza">
+    </div>
+
+    <div class="about-text">
+      <span class="eyebrow">Um pouco sobre nós</span>
+
+      <h2>Beleza é se sentir bem sendo você.</h2>
+
+      <p>
+        O Ateliê Amora nasceu da vontade de transformar
+        pequenos momentos em experiências especiais.
+        Cada atendimento é pensado com carinho,
+        atenção e dedicação.
+      </p>
+
+      <br>
+
+      <p>
+        Aqui, sua personalidade é a inspiração
+        para cada detalhe.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container">
+
+    <span class="eyebrow" style="color:#f5b5ae">
+      Seu próximo momento começa aqui
+    </span>
+
+    <h2>Vamos criar algo lindo para você?</h2>
+
+    <p>
+      Entre em contato para consultar os horários
+      e escolher seu próximo atendimento.
+    </p>
+
+    <!-- TROCAR PELO WHATSAPP REAL -->
+    <a class="btn" href="https://wa.me/5500000000000"
+      target="_blank" rel="noopener">
+      Conversar pelo WhatsApp ↗
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <div class="footer-brand">Ateliê Amora.</div>
+      <p>Beleza em cada detalhe.</p>
+    </div>
+
+    <p>Instagram: @atelieamora</p>
+    <p>Projeto demonstrativo fictício</p>
+    <p>© 2026 Ateliê Amora</p>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('active');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+</script>
+
+</body>
+</html>
